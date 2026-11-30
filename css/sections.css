@@ -63,6 +63,59 @@
 }
 .cover-scroll .eyebrow { font-size: .68rem; }
 
+.verse-section {
+  min-height: calc(100svh - var(--bar-height));
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 55% 10%, rgb(255 253 246 / .78), transparent 55%),
+    linear-gradient(169deg, #e8eff5 4%, var(--mist) 63%, #c1d2e1 100%);
+}
+
+.verse-content { width: min(100%, 58rem); }
+.verse-cross, .verse-olive {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: .72;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-inline: auto;
+}
+.verse-cross { color: #856c44; width: 1.8rem; margin-bottom: .2rem; }
+.verse-olive { color: var(--deep-sea); width: 4.7rem; height: 3.25rem; margin-bottom: 1.2rem; }
+.verse-quote { margin: 0; }
+.verse-section blockquote {
+  font: italic 400 clamp(1.34rem, 4.28vw, 3.25rem)/1.24 var(--serif);
+  text-wrap: pretty;
+}
+:lang(zh-Hant) .verse-section blockquote {
+  font-size: clamp(1.18rem, 3vw, 2.25rem);
+  line-height: 1.7;
+}
+.verse-section .verse-line { display: block; text-wrap: balance; }
+.verse-line:empty { display: none; }
+.verse-reference { display: block; margin-top: 1.35rem; color: var(--deep-sea); }
+
+.verse-inset { position: relative; max-width: 33rem; margin: 2.3rem auto 0; text-align: center; }
+.verse-inset::before, .verse-inset::after {
+  display: block;
+  content: "";
+  height: 1px;
+  width: min(40%, 6.5rem);
+  margin-inline: auto;
+  background: var(--gold);
+  opacity: .62;
+}
+.verse-inset::before { margin-bottom: 1.05rem; }
+.verse-inset::after { margin-top: 1.05rem; }
+.verse-inset blockquote { font: italic 500 clamp(1.35rem, 2.4vw, 1.9rem)/1.35 var(--serif); }
+:lang(zh-Hant) .verse-inset blockquote { font-size: clamp(1rem, 2vw, 1.32rem); line-height: 1.8; }
+.verse-inset .verse-reference { margin-top: .65rem; }
+.story .verse-inset { margin-top: clamp(3.4rem, 6vw, 6rem); }
+
 .formal {
   text-align: center;
   background: radial-gradient(ellipse at 50% 0%, #fffdfa, transparent 66%), var(--cream);
@@ -74,14 +127,14 @@
 .formal-names { font: 500 clamp(2.45rem, 6vw, 4.45rem)/1.1 var(--serif); }
 :lang(zh-Hant) .formal-names { font-size: clamp(1.75rem, 5vw, 3rem); }
 .formal-date { margin-top: 1.25rem; color: var(--muted); }
-.formal blockquote {
+.formal-quote {
   margin: 2.25rem auto 0;
   padding-top: 1.5rem;
   max-width: 26rem;
   border-top: 1px solid rgb(184 155 106 / .6);
   font: italic 500 1.48rem/1.45 var(--serif);
 }
-:lang(zh-Hant) .formal blockquote { font-size: 1.04rem; font-style: normal; line-height: 1.9; }
+:lang(zh-Hant) .formal-quote { font-size: 1.04rem; font-style: normal; line-height: 1.9; }
 
 .countdown { text-align: center; background: linear-gradient(150deg, var(--haze), #dfe8f1); }
 .clock {
@@ -285,8 +338,12 @@
 .closing > img { object-position: 50% 38%; filter: saturate(.7); }
 .closing::before { background: rgb(22 35 47 / .57); }
 .closing-content { width: min(100%, 32rem); }
-.closing-content > p:first-of-type { font: 500 clamp(1.45rem, 4vw, 2.3rem)/1.35 var(--serif); }
+.closing-message { font: 500 clamp(1.45rem, 4vw, 2.3rem)/1.35 var(--serif); }
 .closing-dove { display: block; width: 4.1rem; margin: 0 auto .7rem; fill: #fffbef; stroke: #c9d6e3; }
+.closing .verse-inset { margin-top: 1.25rem; }
+.closing .verse-reference { color: #f5dfb2; }
+.closing-blessing { margin-top: 1.15rem; }
+.closing-blessing:empty { display: none; }
 .closing-names { margin-top: 1rem; font: 400 clamp(3rem, 7.5vw, 6rem)/1.04 var(--serif); }
 :lang(zh-Hant) .closing-names { font-size: clamp(2rem, 6vw, 3.7rem); }
 .closing-monogram { display: inline-block; margin-top: 1.35rem; color: #f5dfb2; font: 400 2.6rem/1 var(--script); }

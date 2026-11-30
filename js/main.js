@@ -201,6 +201,56 @@ const Wedding = (() => {
     return group;
   }
 
+  function verse(verse, featured = false) {
+    const figure = el("figure", featured ? "verse-quote" : "verse-quote verse-inset reveal");
+    const quote = el("blockquote");
+    const lines = {
+      en: t(verse, "en").split("\n"),
+      zh: t(verse, "zh").split("\n")
+    };
+    const length = Math.max(lines.en.length, lines.zh.length);
+    for (let index = 0; index < length; index++) {
+      if (index) quote.append(" ");
+      const line = el("span", "verse-line", language => lines[language][index] ?? "");
+      line.style.setProperty("--verse-delay", `${0.28 + index * .38}s`);
+      quote.append(line);
+    }
+    const reference = el("figcaption", "eyebrow verse-reference",
+      language => language === "zh" ? verse.zhRef ?? verse.ref : verse.ref);
+    reference.style.setProperty("--verse-delay", `${0.38 + length * .38}s`);
+    figure.append(quote, reference);
+    return figure;
+  }
+
+  function verseSection() {
+    const passage = CONFIG.verses?.show && CONFIG.verses.main;
+    if (!passage?.en && !passage?.zh) return null;
+    const node = el("section", "section verse-section");
+    node.id = "verse";
+    node.setAttribute("aria-labelledby", "verse-title");
+    const content = el("div", "verse-content reveal");
+    const title = el("h2", "sr-only", CONFIG.ui.verse);
+    title.id = "verse-title";
+    const cross = icon(["M12 3.5v17", "M7.5 9h9"], "verse-cross");
+    const olive = icon([
+      "M1.8 19.4c6.7.2 15.2-3.2 20.4-11.1",
+      "M7.2 18.8c-2.5-.9-3.6-2.6-4-4.1 2.3.7 3.6 1.7 4 4.1Z",
+      "M11.6 17.3c-2-.9-3-3.3-2.7-5.5 2 .9 3 3 2.7 5.5Z",
+      "M15.6 14.9c-.9-1.7-.8-3.9.4-5.8 1.1 1.8.9 4.2-.4 5.8Z",
+      "M18.9 11.9c-.2-1.7.8-3.8 2.3-5 .5 2-.3 3.7-2.3 5Z",
+      "M10.6 17.9c2.2-.5 4.1.2 5.4 1.4-2.3.7-4.2.4-5.4-1.4Z",
+      "M14.9 15.4c2-1.3 3.7-1.3 5.5-.6-1.8 1.5-3.8 1.7-5.5.6Z"
+    ], "verse-olive");
+    content.append(title, cross, olive, verse(passage, true));
+    node.append(content);
+    return node;
+  }
+
+  function placedVerses(place) {
+    if (!CONFIG.verses?.show) return [];
+    return (CONFIG.verses.sections ?? []).filter(item => item.place === place && (item.en || item.zh)).map(item => verse(item));
+  }
+
   function cover() {
     const node = el("section", "cover");
     node.id = "cover";
@@ -214,7 +264,8 @@ const Wedding = (() => {
     }));
     weddingDate.dateTime = CONFIG.weddingDateISO;
     content.append(el("span", "eyebrow", CONFIG.ui.wedding), heading, weddingDate);
-    const scroll = link("#formal-invitation", null, "cover-scroll");
+    const scroll = link(CONFIG.verses?.show && (CONFIG.verses.main?.en || CONFIG.verses.main?.zh)
+      ? "#verse" : "#formal-invitation", null, "cover-scroll");
     scroll.append(el("span", "eyebrow", CONFIG.ui.browse), icon(["M12 4v15", "m7 14 5 5 5-5"]));
     node.append(content, scroll);
     return node;
@@ -230,7 +281,9 @@ const Wedding = (() => {
     const namesLine = el("p", "formal-names", language => names(language, false).join(" & "));
     body.append(parents, el("p", "invite-line", CONFIG.inviteLine), namesLine,
       el("p", "formal-date", formalDate));
-    if (CONFIG.quote) body.append(el("blockquote", "", language => "“" + t(CONFIG.quote, language) + "”"));
+    const passages = placedVerses("invitation");
+    if (passages.length) body.append(...passages);
+    else if (CONFIG.quote) body.append(el("blockquote", "formal-quote", language => "“" + t(CONFIG.quote, language) + "”"));
     inner.append(body);
     return node;
   }
@@ -373,8 +426,12 @@ const Wedding = (() => {
     const src = CONFIG.closingPhoto ?? CONFIG.coverPhoto;
     if (src) node.append(image(src, CONFIG.closingAlt ?? CONFIG.coverAlt));
     const content = el("div", "closing-content reveal");
-    content.append(window.WeddingIntro.dove("closing-dove"), el("p", "", CONFIG.closing),
-      namePair("p", "closing-names"), el("span", "closing-monogram", CONFIG.monogram));
+    content.append(window.WeddingIntro.dove("closing-dove"), el("p", "closing-message", CONFIG.closing),
+      ...placedVerses("closing"), namePair("p", "closing-names"), el("span", "closing-monogram", CONFIG.monogram));
+    const blessing = CONFIG.verses?.show && CONFIG.verses.blessing;
+    if (blessing && (t(blessing, "en") || t(blessing, "zh"))) {
+      content.append(el("p", "closing-blessing eyebrow", blessing));
+    }
     node.append(content);
     return node;
   }
@@ -407,7 +464,7 @@ const Wedding = (() => {
     const main = el("main");
     main.id = "main";
     main.tabIndex = -1;
-    for (const entry of [cover(), invitation(), window.WeddingCountdown.build(), window.WeddingGallery.build(),
+    for (const entry of [cover(), verseSection(), invitation(), window.WeddingCountdown.build(), window.WeddingGallery.build(),
       window.WeddingStory.build(), details(), dress(), faq(), gift(), window.WeddingRSVP.build()]) {
       if (entry) main.append(entry);
     }
@@ -419,5 +476,5 @@ const Wedding = (() => {
 
   document.addEventListener("DOMContentLoaded", init);
   return { el, t, ui, bind, icon, wave, button, link, image, section, languageToggle, namePair,
-    start, names, shareMetadata, get lang() { return lang; } };
+    start, names, placedVerses, shareMetadata, get lang() { return lang; } };
 })();

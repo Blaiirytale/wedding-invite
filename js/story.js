@@ -16,7 +16,7 @@ window.WeddingStory = {
       }
       timeline.append(item);
     }
-    inner.append(timeline);
+    inner.append(timeline, ...Wedding.placedVerses("story"));
     return node;
   }
 };

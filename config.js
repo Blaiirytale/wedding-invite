@@ -16,6 +16,28 @@ const CONFIG = {
     zh: "無論我們的靈魂是什麼做的，他的和我的是一樣的。"
   },
 
+  verses: {
+    show: true,
+    main: {
+      ref: "1 Corinthians 13:4-7",
+      zhRef: "哥林多前書 13:4-7",
+      en: "Love is patient and is kind. Love doesn’t envy.\nLove doesn’t brag, is not proud,\ndoesn’t behave itself inappropriately,\ndoesn’t seek its own way, is not provoked, takes no account of evil;\ndoesn’t rejoice in unrighteousness, but rejoices with the truth;\nbears all things, believes all things,\nhopes all things, and endures all things.",
+      zh: "愛是恆久忍耐，又有恩慈；愛是不嫉妒；\n愛是不自誇，不張狂，\n不做害羞的事，不求自己的益處，\n不輕易發怒，不計算人的惡，\n不喜歡不義，只喜歡真理；\n凡事包容，凡事相信，凡事盼望，凡事忍耐。"
+    },
+    sections: [
+      { place: "invitation", ref: "Genesis 2:24", zhRef: "創世記 2:24",
+        en: "Therefore a man will leave his father and his mother, and will join with his wife, and they will be one flesh.",
+        zh: "因此，人要離開父母，與妻子連合，二人成為一體。" },
+      { place: "story", ref: "Ecclesiastes 4:12", zhRef: "傳道書 4:12",
+        en: "If a man prevails against one who is alone, two shall withstand him; and a threefold cord is not quickly broken.",
+        zh: "有人攻勝孤身一人，若有二人便能敵擋他；三股合成的繩子不容易折斷。" },
+      { place: "closing", ref: "Colossians 3:14", zhRef: "歌羅西書 3:14",
+        en: "Above all these things, walk in love, which is the bond of perfection.",
+        zh: "在這一切之外，要存着愛心，愛心就是聯絡全德的。" }
+    ],
+    blessing: { en: "To God be the glory", zh: "願榮耀歸於神" }
+  },
+
   weddingDateISO: "2027-03-20T11:30:00+08:00",
   durationMinutes: 180,
   // Leave blank to format the date automatically in both languages.
@@ -48,17 +70,17 @@ const CONFIG = {
   ],
   story: [
     { date: "2019", photo: "images/story/met.jpg",
-      alt: { en: "A sunlit café by the sea", zh: "灑滿陽光的海邊咖啡館" },
+      alt: { en: "The couple sitting together over coffee", zh: "兩人坐在一起喝咖啡" },
       title: { en: "First Meeting", zh: "初次相遇" },
-      text: { en: "We met in a small café by the sea.", zh: "我們在海邊的小咖啡館相遇。" } },
+      text: { en: "We met in college, just classmates at first.", zh: "我們在大學相遇，一開始只是同學。" } },
     { date: "2021", photo: "images/story/date.jpg",
       alt: { en: "A road overlooking the coast", zh: "俯瞰海岸的公路" },
       title: { en: "First Trip", zh: "第一次旅行" },
-      text: { en: "We followed the coast with no particular destination, stopping wherever we could see the water.", zh: "我們沿著海岸漫遊，沒有特定目的地，只在看得見海的地方停留。" } },
+      text: { en: "Our first trip together.", zh: "我們第一次一起旅行。" } },
     { date: "2026", photo: "images/story/proposal.jpg",
       alt: { en: "An engagement ring by the water at twilight", zh: "暮色下海邊的訂婚戒指" },
       title: { en: "The Proposal", zh: "求婚" },
-      text: { en: "At dusk we went back to the shore. By the time the light faded, we were engaged.", zh: "黃昏時我們回到海邊。在天色暗下以前，我們訂婚了。" } }
+      text: { en: "We got engaged.", zh: "我們訂婚了。" } }
   ],
 
   dressCode: {
@@ -107,6 +129,7 @@ const CONFIG = {
     open: { en: "Tap the envelope to open", zh: "輕觸信封開啟" },
     browse: { en: "Explore the invitation", zh: "瀏覽婚禮邀請" },
     invitation: { en: "The Invitation", zh: "婚禮邀請" },
+    verse: { en: "Scripture", zh: "聖經經文" },
     countdown: { en: "Until We Say I Do", zh: "距離婚禮還有" },
     days: { en: "Days", zh: "天" },
     hours: { en: "Hours", zh: "小時" },
