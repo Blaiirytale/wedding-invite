@@ -84,9 +84,9 @@ const CONFIG = {
   ],
 
   dressCode: {
-    text: { en: "Semi-formal. Soft blues, whites and neutrals are welcome.", zh: "半正式服裝，歡迎淡藍、白色與大地色系。" },
-    colors: ["#AFC4D6", "#E9EEF2", "#D8CBB8", "#FFFFFF"],
-    colorNames: [{ en: "Soft blue", zh: "淡藍" }, { en: "Mist", zh: "霧灰" }, { en: "Sand", zh: "沙色" }, { en: "White", zh: "白色" }]
+    text: { en: "Semi-formal. Soft blues, sage green and neutrals are welcome.", zh: "半正式服裝，歡迎淡藍、鼠尾草綠與大地色系。" },
+    colors: ["#AFC4D6", "#E9EEF2", "#D8CBB8", "#A8B59A"],
+    colorNames: [{ en: "Soft blue", zh: "淡藍" }, { en: "Mist", zh: "霧灰" }, { en: "Sand", zh: "沙色" }, { en: "Sage green", zh: "鼠尾草綠" }]
   },
   faq: [
     { q: { en: "Can I bring my children?", zh: "可以帶小孩嗎？" },
