@@ -98,6 +98,7 @@
 .verse-section .verse-line { display: block; text-wrap: balance; }
 .verse-line:empty { display: none; }
 .verse-reference { display: block; margin-top: 1.35rem; color: var(--deep-sea); }
+.verse-continue { margin-top: clamp(1.6rem, 4vw, 2.35rem); }
 
 .verse-inset { position: relative; max-width: 33rem; margin: 2.3rem auto 0; text-align: center; }
 .verse-inset::before, .verse-inset::after {

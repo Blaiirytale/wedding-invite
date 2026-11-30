@@ -84,7 +84,10 @@
   top: calc(var(--bird-width) * -.275);
   left: calc(var(--bird-width) * -.855);
   overflow: visible;
+  pointer-events: auto;
+  cursor: pointer;
 }
+.is-releasing .dove { pointer-events: none; }
 .dove-detail {
   fill: none;
   stroke: #8498a8;
@@ -110,7 +113,7 @@
 .wing-far > g { --feather-direction: -1; }
 .is-arriving .intro-art { --beat: 1.06s; }
 
-.parcel-drop, .parcel-sway { position: absolute; inset: 0 auto auto 0; will-change: transform; }
+.parcel-drop, .parcel-sway { position: absolute; inset: 0 auto auto 0; will-change: transform; pointer-events: none; }
 .parcel-sway {
   padding-top: var(--ribbon-length);
   transform: translateX(-50%);
@@ -129,7 +132,7 @@
   transform: translateX(-50%) skew(-5deg) scaleX(.75);
   transform-origin: 50% 0;
 }
-.parcel-target { position: relative; cursor: pointer; }
+.parcel-target { position: relative; cursor: pointer; pointer-events: auto; }
 .is-releasing .parcel-target { cursor: default; }
 .envelope {
   position: relative;

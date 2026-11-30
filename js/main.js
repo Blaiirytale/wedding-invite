@@ -212,12 +212,12 @@ const Wedding = (() => {
     for (let index = 0; index < length; index++) {
       if (index) quote.append(" ");
       const line = el("span", "verse-line", language => lines[language][index] ?? "");
-      line.style.setProperty("--verse-delay", `${0.28 + index * .38}s`);
+      line.style.setProperty("--verse-delay", `${0.1 + index * .24}s`);
       quote.append(line);
     }
     const reference = el("figcaption", "eyebrow verse-reference",
       language => language === "zh" ? verse.zhRef ?? verse.ref : verse.ref);
-    reference.style.setProperty("--verse-delay", `${0.38 + length * .38}s`);
+    reference.style.setProperty("--verse-delay", `${0.18 + length * .24}s`);
     figure.append(quote, reference);
     return figure;
   }
@@ -241,7 +241,8 @@ const Wedding = (() => {
       "M10.6 17.9c2.2-.5 4.1.2 5.4 1.4-2.3.7-4.2.4-5.4-1.4Z",
       "M14.9 15.4c2-1.3 3.7-1.3 5.5-.6-1.8 1.5-3.8 1.7-5.5.6Z"
     ], "verse-olive");
-    content.append(title, cross, olive, verse(passage, true));
+    const next = link("#formal-invitation", CONFIG.ui.continueToInvitation, "button verse-continue");
+    content.append(title, cross, olive, verse(passage, true), next);
     node.append(content);
     return node;
   }
@@ -251,7 +252,7 @@ const Wedding = (() => {
     return (CONFIG.verses.sections ?? []).filter(item => item.place === place && (item.en || item.zh)).map(item => verse(item));
   }
 
-  function cover() {
+  function cover(nextSection) {
     const node = el("section", "cover");
     node.id = "cover";
     node.setAttribute("aria-labelledby", "couple-names");
@@ -264,9 +265,9 @@ const Wedding = (() => {
     }));
     weddingDate.dateTime = CONFIG.weddingDateISO;
     content.append(el("span", "eyebrow", CONFIG.ui.wedding), heading, weddingDate);
-    const scroll = link(CONFIG.verses?.show && (CONFIG.verses.main?.en || CONFIG.verses.main?.zh)
-      ? "#verse" : "#formal-invitation", null, "cover-scroll");
-    scroll.append(el("span", "eyebrow", CONFIG.ui.browse), icon(["M12 4v15", "m7 14 5 5 5-5"]));
+    const scroll = link(nextSection ? "#verse" : "#formal-invitation", null, "cover-scroll");
+    scroll.append(el("span", "eyebrow", nextSection ? CONFIG.ui.readVerse : CONFIG.ui.browse),
+      icon(["M12 4v15", "m7 14 5 5 5-5"]));
     node.append(content, scroll);
     return node;
   }
@@ -464,7 +465,8 @@ const Wedding = (() => {
     const main = el("main");
     main.id = "main";
     main.tabIndex = -1;
-    for (const entry of [cover(), verseSection(), invitation(), window.WeddingCountdown.build(), window.WeddingGallery.build(),
+    const scripture = verseSection();
+    for (const entry of [cover(scripture), scripture, invitation(), window.WeddingCountdown.build(), window.WeddingGallery.build(),
       window.WeddingStory.build(), details(), dress(), faq(), gift(), window.WeddingRSVP.build()]) {
       if (entry) main.append(entry);
     }

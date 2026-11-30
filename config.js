@@ -128,6 +128,8 @@ const CONFIG = {
     wedding: { en: "The Wedding of", zh: "婚禮邀請" },
     open: { en: "Tap the envelope to open", zh: "輕觸信封開啟" },
     browse: { en: "Explore the invitation", zh: "瀏覽婚禮邀請" },
+    readVerse: { en: "Read the Scripture", zh: "閱讀經文" },
+    continueToInvitation: { en: "Continue to the Invitation", zh: "閱讀婚禮邀請" },
     invitation: { en: "The Invitation", zh: "婚禮邀請" },
     verse: { en: "Scripture", zh: "聖經經文" },
     countdown: { en: "Until We Say I Do", zh: "距離婚禮還有" },

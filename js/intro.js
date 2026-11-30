@@ -105,7 +105,8 @@ window.WeddingIntro = (() => {
     const art = el("div", "intro-art");
     const carrier = el("div", "dove-carrier");
     const bird = el("div", "bird-flight");
-    bird.append(dove());
+    const birdArtwork = dove();
+    bird.append(birdArtwork);
     const parcel = el("div", "parcel-drop");
     const sway = el("div", "parcel-sway");
     const ribbon = el("span", "envelope-ribbon");
@@ -157,9 +158,10 @@ window.WeddingIntro = (() => {
     }
 
     function exposeCover() {
+      if (location.hash) history.replaceState(history.state, "", location.href.split("#", 1)[0]);
       invitation.inert = true;
       invitation.hidden = false;
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
 
     function finish() {
@@ -167,11 +169,9 @@ window.WeddingIntro = (() => {
       invitation.hidden = false;
       invitation.inert = false;
       document.body.classList.remove("sealed");
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       observe();
       main.focus({ preventScroll: true });
-      const anchor = document.getElementById(location.hash.slice(1));
-      if (anchor) anchor.scrollIntoView({ behavior: "instant" });
     }
 
     function fadeToCover(duration) {
@@ -210,6 +210,7 @@ window.WeddingIntro = (() => {
     }
 
     open.addEventListener("click", () => openInvitation());
+    birdArtwork.addEventListener("click", () => openInvitation());
     prompt.addEventListener("click", () => openInvitation());
     skip.addEventListener("click", () => openInvitation(true));
   }
