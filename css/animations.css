@@ -164,28 +164,44 @@
 .wax-seal {
   position: absolute;
   z-index: 4;
-  display: grid;
-  place-items: center;
   inset: 65% auto auto 50%;
-  width: 2.22rem;
-  height: 2.22rem;
-  border: 1px solid #89a5b9;
-  border-radius: 46% 52% 50% 49%;
+  width: clamp(2.32rem, 5vw, 2.75rem);
+  aspect-ratio: 1;
   color: #fff8e8;
-  background: radial-gradient(ellipse at 35% 23%, #7893aa, #4c6c84 78%);
-  box-shadow: 0 2px 5px #51473452, inset 0 0 0 2px #567387;
   transform: translate(-50%, -50%);
-  font: 400 .79rem/1 var(--script);
+  font: 400 .83rem/1 var(--script);
   white-space: nowrap;
 }
-.wax-seal::before {
+.wax-face {
   position: absolute;
-  inset: 4% 25%;
-  content: "";
-  background: #263b4d;
-  clip-path: polygon(36% 0, 57% 22%, 44% 43%, 71% 56%, 57% 73%, 84% 100%, 64% 100%, 45% 73%, 57% 58%, 28% 44%, 44% 22%, 26% 0);
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #8fa7ba;
+  border-radius: 46% 52% 50% 49%;
+  background:
+    radial-gradient(ellipse at 35% 19%, #91a6b8, #5f7e96 56%, #3c5870 100%);
+  box-shadow: inset 0 0 0 2px #57738b, inset 0 -3px 4px #30495e80;
+  text-shadow: 0 1px 1px #30495e;
+}
+.wax-intact { filter: drop-shadow(0 2px 2px #51473477); }
+.wax-piece { opacity: 0; }
+.wax-upper {
+  clip-path: polygon(0 0, 100% 0, 100% 36%, 78% 45%, 65% 42%, 55% 56%, 46% 50%, 33% 63%, 19% 56%, 0 66%);
+}
+.wax-lower {
+  clip-path: polygon(0 66%, 19% 56%, 33% 63%, 46% 50%, 55% 56%, 65% 42%, 78% 45%, 100% 36%, 100% 100%, 0 100%);
+}
+.wax-chip {
+  position: absolute;
+  inset: 48% auto auto 44%;
+  width: .29rem;
+  height: .24rem;
+  background: linear-gradient(145deg, #9bb1c2, #4d6b86 75%);
+  clip-path: polygon(15% 3%, 100% 24%, 69% 98%, 0 71%);
   opacity: 0;
 }
+.wax-chip-small { inset: 46% auto auto 66%; scale: .65; --chip-x: 1.15rem; --chip-spin: 165deg; }
 .envelope-card {
   position: absolute;
   z-index: 1;
@@ -239,12 +255,15 @@
 .is-releasing .parcel-sway { animation: none; }
 .is-releasing .parcel-drop { animation: parcel-drop .75s cubic-bezier(.33,.04,.46,1) both; }
 .is-releasing .envelope-ribbon { animation: ribbon-away .43s ease-in both; }
-.is-releasing .wax-seal::before { animation: show-crack .22s .64s both; }
-.is-releasing .wax-seal { animation: seal-break .33s .74s ease-in both; }
-.is-releasing .envelope-flap { animation: flap-open .49s .89s ease-in-out both; }
-.is-releasing .envelope-card { animation: card-rise 1s 1.03s cubic-bezier(.19,.64,.37,1) both; }
+.is-releasing .wax-intact { animation: wax-snap .12s .78s both; }
+.is-releasing .wax-upper { animation: wax-lift .62s .90s cubic-bezier(.32,.12,.44,1) forwards; }
+.is-releasing .wax-lower { animation: wax-fall .76s .90s cubic-bezier(.36,.08,.58,1) forwards; }
+.is-releasing .wax-chip { animation: wax-chip-fall .60s .96s ease-in both; }
+.is-releasing .wax-chip-small { animation-delay: 1s; }
+.is-releasing .envelope-flap { animation: flap-open .49s 1.08s ease-in-out both; }
+.is-releasing .envelope-card { animation: card-rise 1s 1.23s cubic-bezier(.19,.64,.37,1) both; }
 .is-releasing .open-prompt, .is-releasing .intro-caption { animation: fade-out .52s ease both; }
-.is-releasing .intro-transition { animation: paper-reveal .47s 1.59s ease-in both; }
+.is-releasing .intro-transition { animation: paper-reveal .47s 1.76s ease-in both; }
 
 .reveal-pending { opacity: 0; transform: translateY(1.2rem); }
 .reveal-pending.revealed, .reveal-pending:focus-within {
@@ -317,8 +336,30 @@
   to { transform: translate3d(var(--drift, -4.6rem), 9rem, 0) rotate(var(--spin, 184deg)) scale(.85); opacity: 0; }
 }
 @keyframes ribbon-away { to { transform: translateY(-.45rem) rotate(-18deg); opacity: 0; } }
-@keyframes show-crack { from { opacity: 0; } to { opacity: 1; } }
-@keyframes seal-break { to { transform: translate(-19%, 20%) rotate(20deg) scale(.8); opacity: 0; } }
+@keyframes wax-snap {
+  0% { transform: none; opacity: 1; }
+  65% { transform: scale(1.045, .96); opacity: 1; }
+  99% { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes wax-lift {
+  0% { transform: none; opacity: 1; }
+  27% { transform: translate(-.07rem, -.14rem) rotate(-6deg); opacity: 1; }
+  72% { opacity: .92; }
+  to { transform: translate(-.42rem, -1.33rem) rotate(-38deg) scale(.82); opacity: 0; }
+}
+@keyframes wax-fall {
+  0% { transform: none; opacity: 1; }
+  22% { transform: translate(.13rem, .25rem) rotate(8deg); }
+  70% { opacity: 1; }
+  to { transform: translate(.7rem, 2.95rem) rotate(54deg) scale(.77); opacity: 0; }
+}
+@keyframes wax-chip-fall {
+  0% { transform: none; opacity: 0; }
+  15% { opacity: .92; }
+  74% { opacity: .65; }
+  to { transform: translate(var(--chip-x, -.9rem), 2rem) rotate(var(--chip-spin, -110deg)); opacity: 0; }
+}
 @keyframes flap-open { 43% { z-index: 3; } to { transform: rotateX(172deg); z-index: 0; } }
 @keyframes card-rise {
   46% { transform: translateY(-94%) scale(1.08); z-index: 1; }

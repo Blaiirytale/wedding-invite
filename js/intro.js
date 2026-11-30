@@ -118,7 +118,11 @@ window.WeddingIntro = (() => {
     const cardPaper = el("span", "envelope-card-paper");
     cardPaper.append(wave(), el("span", "card-mark", CONFIG.monogram));
     card.append(cardPaper);
-    const seal = el("span", "wax-seal", CONFIG.monogram);
+    const seal = el("span", "wax-seal");
+    seal.append(el("span", "wax-face wax-intact", CONFIG.monogram),
+      el("span", "wax-face wax-piece wax-upper", CONFIG.monogram),
+      el("span", "wax-face wax-piece wax-lower", CONFIG.monogram),
+      el("span", "wax-chip"), el("span", "wax-chip wax-chip-small"));
     envelope.append(card, el("span", "envelope-fold"), el("span", "envelope-flap"), seal);
     open.append(envelope);
     sway.append(ribbon, open);
@@ -189,7 +193,7 @@ window.WeddingIntro = (() => {
       const height = window.innerHeight;
       fly(bird, [[0, 0], [width * .16, -height * .035], [width * .3, -height * .32],
         [width * .73, -height * .48]], 1580);
-      setTimeout(() => fadeToCover(880), 1650);
+      setTimeout(() => fadeToCover(880), 1820);
     }
 
     function openInvitation(skipMotion = false) {
