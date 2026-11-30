@@ -60,7 +60,7 @@
   --env-width: clamp(7.2rem, 16vw, 10.1rem);
   --env-height: calc(var(--env-width) * .62);
   --ribbon-length: clamp(1.65rem, 3.7vw, 2.45rem);
-  --beat: 2.8s;
+  --beat: 1.76s;
   position: relative;
   width: min(100%, 32rem);
   height: clamp(16.7rem, 36vh, 22rem);
@@ -95,6 +95,7 @@
   stroke-linecap: round;
   opacity: .55;
 }
+.dove-contour { opacity: .3; }
 .dove-body-rig, .dove-wing, .dove-tail,
 .dove-wing > g { transform-box: view-box; }
 .dove-body-rig { transform-origin: 245px 87px; animation: body-lift var(--beat) infinite; }
@@ -111,7 +112,6 @@
 .wing-secondaries { animation: feather-fold var(--beat) .065s infinite; --feather-turn: 5deg; }
 .wing-primaries { animation: feather-fold var(--beat) .12s infinite; --feather-turn: 10deg; }
 .wing-far > g { --feather-direction: -1; }
-.is-arriving .intro-art { --beat: 1.06s; }
 
 .parcel-drop, .parcel-sway { position: absolute; inset: 0 auto auto 0; will-change: transform; pointer-events: none; }
 .parcel-sway {
@@ -155,11 +155,16 @@
 }
 .envelope-flap {
   z-index: 3;
-  height: 76%;
-  background: linear-gradient(175deg, #fffaf0, #eaddc3);
-  clip-path: polygon(0 0, 100% 0, 54% 94%, 50% 100%, 46% 94%);
   transform-origin: top;
   backface-visibility: visible;
+}
+.envelope-flap::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 76%;
+  content: "";
+  background: linear-gradient(175deg, #fffaf0, #eaddc3);
+  clip-path: polygon(0 0, 100% 0, 54% 94%, 50% 100%, 46% 94%);
 }
 .wax-seal {
   position: absolute;
@@ -185,6 +190,18 @@
   text-shadow: 0 1px 1px #30495e;
 }
 .wax-intact { filter: drop-shadow(0 2px 2px #51473477); }
+.wax-fracture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #233d52;
+  stroke-width: .68;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+.wax-seal-on-flap { backface-visibility: hidden; }
 .wax-piece { opacity: 0; }
 .wax-upper {
   clip-path: polygon(0 0, 100% 0, 100% 36%, 78% 45%, 65% 42%, 55% 56%, 46% 50%, 33% 63%, 19% 56%, 0 66%);
@@ -255,8 +272,9 @@
 .is-releasing .parcel-sway { animation: none; }
 .is-releasing .parcel-drop { animation: parcel-drop .75s cubic-bezier(.33,.04,.46,1) both; }
 .is-releasing .envelope-ribbon { animation: ribbon-away .43s ease-in both; }
-.is-releasing .wax-intact { animation: wax-snap .12s .78s both; }
-.is-releasing .wax-upper { animation: wax-lift .62s .90s cubic-bezier(.32,.12,.44,1) forwards; }
+.is-releasing .wax-intact { animation: wax-snap .17s .73s both; }
+.is-releasing .wax-fracture { animation: wax-crack .17s .73s ease-out both; }
+.is-releasing .wax-upper { animation: wax-attached .65s .9s linear forwards; }
 .is-releasing .wax-lower { animation: wax-fall .76s .90s cubic-bezier(.36,.08,.58,1) forwards; }
 .is-releasing .wax-chip { animation: wax-chip-fall .60s .96s ease-in both; }
 .is-releasing .wax-chip-small { animation-delay: 1s; }
@@ -292,14 +310,16 @@
   43% { transform: rotate(5deg); }
 }
 @keyframes near-wingbeat {
-  0%, 64%, 100% { transform: rotate(0) scaleY(1); }
-  22% { transform: rotate(12deg) scaleY(.87); animation-timing-function: cubic-bezier(.4,0,.65,1); }
-  38% { transform: rotate(-35deg) scaleY(.93); animation-timing-function: ease-out; }
+  0%, 69%, 100% { transform: rotate(0) scale(1); }
+  22% { transform: rotate(17deg) skewX(6deg) scale(.91,.83); animation-timing-function: cubic-bezier(.49,.02,.65,1); }
+  38% { transform: rotate(-41deg) skewX(-7deg) scale(1.065,.9); animation-timing-function: ease-out; }
+  48% { transform: rotate(-36deg) skewX(-3deg) scale(1.025,.96); }
 }
 @keyframes far-wingbeat {
-  0%, 67%, 100% { transform: rotate(0) scaleY(1); }
-  20% { transform: rotate(-15deg) scaleY(.88); animation-timing-function: cubic-bezier(.4,0,.65,1); }
-  38% { transform: rotate(51deg) scaleY(.82); animation-timing-function: ease-out; }
+  0%, 71%, 100% { transform: rotate(0) scale(1); }
+  20% { transform: rotate(-18deg) skewX(-4deg) scale(.87,.92); animation-timing-function: cubic-bezier(.49,.02,.65,1); }
+  38% { transform: rotate(54deg) skewX(7deg) scale(.97,.74); animation-timing-function: ease-out; }
+  48% { transform: rotate(46deg) skewX(4deg) scale(.98,.83); }
 }
 @keyframes feather-fold {
   0%, 70%, 100% { transform: none; }
@@ -335,18 +355,25 @@
   21% { opacity: .91; }
   to { transform: translate3d(var(--drift, -4.6rem), 9rem, 0) rotate(var(--spin, 184deg)) scale(.85); opacity: 0; }
 }
-@keyframes ribbon-away { to { transform: translateY(-.45rem) rotate(-18deg); opacity: 0; } }
+@keyframes ribbon-away {
+  from { transform: translateX(-50%) skew(-5deg) scaleX(.75); opacity: 1; }
+  53% { transform: translateX(-72%) rotate(27deg) scale(.68,.63); opacity: .85; }
+  to { transform: translate(-112%, .36rem) rotate(48deg) scale(.56,.29); opacity: 0; }
+}
 @keyframes wax-snap {
   0% { transform: none; opacity: 1; }
   65% { transform: scale(1.045, .96); opacity: 1; }
   99% { opacity: 1; }
   to { opacity: 0; }
 }
-@keyframes wax-lift {
-  0% { transform: none; opacity: 1; }
-  27% { transform: translate(-.07rem, -.14rem) rotate(-6deg); opacity: 1; }
-  72% { opacity: .92; }
-  to { transform: translate(-.42rem, -1.33rem) rotate(-38deg) scale(.82); opacity: 0; }
+@keyframes wax-crack {
+  0% { opacity: 0; }
+  42%, 99% { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes wax-attached {
+  0%, 68% { opacity: 1; }
+  to { opacity: 0; }
 }
 @keyframes wax-fall {
   0% { transform: none; opacity: 1; }

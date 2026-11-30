@@ -9,14 +9,14 @@ window.WeddingIntro = (() => {
     svg.setAttribute("aria-hidden", "true");
     svg.innerHTML = `
       <defs>
-        <linearGradient id="${id}-plumage" x2=".22" y2="1">
-          <stop stop-color="#fffef9"/><stop offset=".49" stop-color="#f7f7f2"/><stop offset="1" stop-color="#c1ced8"/>
-        </linearGradient>
+        <radialGradient id="${id}-plumage" cx=".39" cy=".27" r=".85" gradientTransform="matrix(.96 .04 -.1 .92 .06 .02)">
+          <stop stop-color="#fffefa"/><stop offset=".51" stop-color="#f4f4ef"/><stop offset=".81" stop-color="#dce5eb"/><stop offset="1" stop-color="#aebfcd"/>
+        </radialGradient>
         <linearGradient id="${id}-near" x1=".32" y1="0" x2=".72" y2="1">
-          <stop stop-color="#fffefa"/><stop offset=".46" stop-color="#faf9f4"/><stop offset="1" stop-color="#cad6df"/>
+          <stop stop-color="#fffefa"/><stop offset=".37" stop-color="#f7f8f5"/><stop offset=".76" stop-color="#dce5eb"/><stop offset="1" stop-color="#bccbd7"/>
         </linearGradient>
         <linearGradient id="${id}-far" x1=".24" y1="0" x2=".68" y2="1">
-          <stop stop-color="#f9f9f4"/><stop offset=".64" stop-color="#ebeff0"/><stop offset="1" stop-color="#bdceda"/>
+          <stop stop-color="#fbfaf4"/><stop offset=".46" stop-color="#edf0ef"/><stop offset="1" stop-color="#aebfcc"/>
         </linearGradient>
         <linearGradient id="${id}-secondary" x2=".45" y2="1">
           <stop stop-color="#fffffa"/><stop offset="1" stop-color="#d8e2e8"/>
@@ -48,6 +48,7 @@ window.WeddingIntro = (() => {
           <path class="dove-detail" d="M66 167c16-2 30-7 43-13m-38 22c13-4 26-10 39-17"/>
         </g>
         <path class="dove-breast" fill="url(#${id}-plumage)" d="M75 153c22-8 38-23 56-35 19-12 36-17 51-17 13 0 24 0 29-8 5-8 5-16 11-24 6-8 14-12 24-9 9 2 14 9 15 17l-3 13c-5 16-12 31-28 43-15 11-33 16-56 16-19 0-32 4-49 10-19 6-34 9-50 10-5 0-8-3-5-6Z"/>
+        <path class="dove-detail dove-contour" d="M131 154c18-7 32-9 48-9 19 0 39-8 52-20m-2 7c-10 8-23 12-38 14"/>
         <g class="dove-head">
           <path fill="url(#${id}-plumage)" d="M208 100c9-10 7-23 14-31 6-8 14-12 24-9 10 2 15 11 15 19s-4 17-9 23c-8 10-22 16-32 18 4-5 6-9 7-14-7 1-13 0-19-6Z"/>
           <path class="dove-detail" d="M224 102c9 2 19-4 23-9"/>
@@ -86,7 +87,8 @@ window.WeddingIntro = (() => {
       const tangent = axis => u * u * (points[1][axis] - points[0][axis]) +
         2 * u * t * (points[2][axis] - points[1][axis]) + t * t * (points[3][axis] - points[2][axis]);
       const angle = Math.atan2(tangent(1), tangent(0)) * 180 / Math.PI;
-      const tilt = Math.max(-15, Math.min(13, angle * .45)) * (arrive ? Math.sin(Math.PI * progress) : Math.min(1, progress * 5));
+      const tilt = Math.max(-22, Math.min(15, angle * .58)) *
+        (arrive ? Math.sin(Math.PI * progress) ** .74 : Math.min(1, progress * 4.5));
       const scale = arrive ? .69 + .31 * t : 1 - .74 * t;
       const opacity = arrive ? Math.min(1, .38 + progress * 3) : Math.max(0, 1 - Math.max(0, progress - .41) / .59);
       return { transform: `translate3d(${coordinate(0)}px,${coordinate(1)}px,0) rotate(${tilt}deg) scale(${scale})`, opacity };
@@ -95,7 +97,7 @@ window.WeddingIntro = (() => {
   }
 
   function build(root, invitation, main, startMusic, observe) {
-    const { el, button, namePair, languageToggle, wave } = Wedding;
+    const { el, button, icon, namePair, languageToggle, wave } = Wedding;
     root.className = "intro";
     root.append(el("div", "intro-clouds clouds-far"), el("div", "intro-clouds clouds-near"),
       el("div", "intro-horizon"), el("div", "intro-frame"));
@@ -119,11 +121,16 @@ window.WeddingIntro = (() => {
     cardPaper.append(wave(), el("span", "card-mark", CONFIG.monogram));
     card.append(cardPaper);
     const seal = el("span", "wax-seal");
+    const fracture = icon(["M0 15.84 4.56 13.44 7.92 15.12 11.04 12 13.2 13.44 15.6 10.08 18.72 10.8 24 8.64"], "wax-fracture");
+    const flap = el("span", "envelope-flap");
+    const attachedWax = el("span", "wax-seal wax-seal-on-flap");
+    attachedWax.append(el("span", "wax-face wax-piece wax-upper", CONFIG.monogram));
+    flap.append(attachedWax);
     seal.append(el("span", "wax-face wax-intact", CONFIG.monogram),
-      el("span", "wax-face wax-piece wax-upper", CONFIG.monogram),
+      fracture,
       el("span", "wax-face wax-piece wax-lower", CONFIG.monogram),
       el("span", "wax-chip"), el("span", "wax-chip wax-chip-small"));
-    envelope.append(card, el("span", "envelope-fold"), el("span", "envelope-flap"), seal);
+    envelope.append(card, el("span", "envelope-fold"), flap, seal);
     open.append(envelope);
     sway.append(ribbon, open);
     parcel.append(sway);
@@ -191,7 +198,7 @@ window.WeddingIntro = (() => {
       root.classList.add("is-releasing");
       const width = window.innerWidth;
       const height = window.innerHeight;
-      fly(bird, [[0, 0], [width * .16, -height * .035], [width * .3, -height * .32],
+      fly(bird, [[0, 0], [-width * .045, height * .055], [width * .32, -height * .34],
         [width * .73, -height * .48]], 1580);
       setTimeout(() => fadeToCover(880), 1820);
     }
