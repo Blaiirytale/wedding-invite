@@ -280,7 +280,8 @@ const Wedding = (() => {
       if (parent) parents.append(el("p", "", parent));
     }
     const namesLine = el("p", "formal-names", language => names(language, false).join(" & "));
-    body.append(parents, el("p", "invite-line", CONFIG.inviteLine), namesLine,
+    if (parents.childElementCount) body.append(parents);
+    body.append(el("p", "invite-line", CONFIG.inviteLine), namesLine,
       el("p", "formal-date", formalDate));
     const passages = placedVerses("invitation");
     if (passages.length) body.append(...passages);

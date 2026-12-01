@@ -1,12 +1,11 @@
 /* Edit this file to personalize the invitation. Image paths are relative to index.html. */
 const CONFIG = {
   defaultLang: "en",
-  groom: { en: "Daniel Wang", zh: "王大明" },
-  bride: { en: "Sarah Lin", zh: "林小雨" },
-  coverNames: { en: ["Daniel", "Sarah"], zh: ["王大明", "林小雨"] },
-  groomParents: { en: "Mr. & Mrs. Wang", zh: "王先生 王太太" },
-  brideParents: { en: "Mr. & Mrs. Lin", zh: "林先生 林太太" },
-  monogram: "D & S",
+  groom: { en: "Pearce" },
+  bride: { en: "Meghan" },
+  groomParents: null,
+  brideParents: null,
+  monogram: "P & M",
   inviteLine: {
     en: "Together with their families, request the honour of your presence at their wedding",
     zh: "誠摯邀請您蒞臨我們的婚禮，見證我們的幸福時刻"
@@ -57,9 +56,9 @@ const CONFIG = {
   },
 
   coverPhoto: "images/cover.jpg",
-  coverAlt: { en: "A couple faces each other in a vineyard as the bride’s veil catches the breeze", zh: "兩人在葡萄園中相望，新娘的頭紗隨風飄揚" },
-  closingPhoto: "images/gallery/06.jpg",
-  closingAlt: { en: "The couple embraces on a quiet beach", zh: "兩人在寧靜的沙灘上相擁" },
+  coverAlt: { en: "Pearce and Meghan face each other in a vineyard as Meghan’s veil catches the breeze", zh: "Pearce 和 Meghan 在葡萄園中相望，Meghan 的頭紗隨風飄揚" },
+  closingPhoto: "images/closing.jpg",
+  closingAlt: { en: "Pearce and Meghan smile at the camera as they embrace", zh: "Pearce 和 Meghan 相擁，對著鏡頭微笑" },
   gallery: [
     { photo: "images/gallery/01.jpg", alt: { en: "The couple walking hand in hand along the shore", zh: "兩人在岸邊牽手散步" } },
     { photo: "images/gallery/02.jpg", alt: { en: "An ivory and pale blue bridal bouquet", zh: "象牙白與淡藍色的新娘捧花" } },
@@ -114,11 +113,11 @@ const CONFIG = {
   music: "audio/music.mp3",
 
   metadata: {
-    title: { en: "Daniel & Sarah — Wedding Invitation", zh: "王大明與林小雨的婚禮邀請" },
-    description: { en: "Join Daniel and Sarah in Taipei on 20 March 2027 to celebrate their wedding.", zh: "誠摯邀請您於 2027 年 3 月 20 日蒞臨台北，與王大明及林小雨共度婚禮。" },
+    title: { en: "Pearce & Meghan — Wedding Invitation", zh: "Pearce 與 Meghan 的婚禮邀請" },
+    description: { en: "Join Pearce and Meghan in Taipei on 20 March 2027 to celebrate their wedding.", zh: "誠摯邀請您於 2027 年 3 月 20 日蒞臨台北，與 Pearce 和 Meghan 共度婚禮。" },
     image: "images/og.jpg",
-    imageAlt: { en: "Daniel and Sarah on the shore", zh: "王大明與林小雨在海邊" },
-    url: "" // Once hosted, set to the full public invitation URL, including its trailing slash.
+    imageAlt: { en: "Pearce and Meghan in a vineyard", zh: "Pearce 和 Meghan 在葡萄園中" },
+    url: "https://blaiirytale.github.io/wedding-invite/"
   },
 
   // Reusable interface copy. Both languages may be edited here as well.
