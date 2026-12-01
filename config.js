@@ -57,7 +57,7 @@ const CONFIG = {
   },
 
   coverPhoto: "images/cover.jpg",
-  coverAlt: { en: "Daniel and Sarah together on a misty shore", zh: "王大明與林小雨在薄霧籠罩的海邊相依而立" },
+  coverAlt: { en: "A couple faces each other in a vineyard as the bride’s veil catches the breeze", zh: "兩人在葡萄園中相望，新娘的頭紗隨風飄揚" },
   closingPhoto: "images/gallery/06.jpg",
   closingAlt: { en: "The couple embraces on a quiet beach", zh: "兩人在寧靜的沙灘上相擁" },
   gallery: [
